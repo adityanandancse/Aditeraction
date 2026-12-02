@@ -67,6 +67,7 @@ export function seo({ title, bareTitle, description, path, image, imageAlt, noin
     { property: "og:url", content: canonical },
     { property: "og:type", content: article ? "article" : "website" },
     { property: "og:site_name", content: site.name },
+    { property: "og:locale", content: "en_IN" },
     { property: "og:image", content: ogImage },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },

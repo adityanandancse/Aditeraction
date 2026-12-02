@@ -18,7 +18,9 @@ type Node = Record<string, unknown>;
 
 const ORG_ID = `${site.url}/#organization`;
 const WEBSITE_ID = `${site.url}/#website`;
-const FOUNDER_ID = `${site.url}/#founder`;
+// Founder is a distinct entity with its own site, so the Person @id lives on
+// that domain (https://aditya.aditeraction.com/#person) — not the studio apex.
+const FOUNDER_ID = `${site.founder.url}/#person`;
 const LOGO_URL = `${site.url}/icons/icon-512.png`;
 
 // areaServed — the countries the studio works across (brief/reach). Names only.
@@ -59,6 +61,7 @@ function organizationNode(): Node {
     email: site.contact.email,
     description: site.answers.whatWeDo.answer,
     slogan: site.tagline,
+    foundingDate: site.foundingDate,
     founder: { "@id": FOUNDER_ID },
     address: {
       "@type": "PostalAddress",
@@ -71,7 +74,7 @@ function organizationNode(): Node {
     knowsAbout: [...site.services.map((s) => s.title), ...site.industries],
     contactPoint: {
       "@type": "ContactPoint",
-      contactType: "sales",
+      contactType: "customer support",
       email: site.contact.email,
       availableLanguage: ["English"],
     },
@@ -101,7 +104,8 @@ function founderNode(): Node {
   return {
     "@type": "Person",
     "@id": FOUNDER_ID,
-    name: site.founder.name,
+    name: site.founder.fullName,
+    url: site.founder.url,
     jobTitle: site.founder.role,
     worksFor: orgRef(),
     description: site.founder.bio,

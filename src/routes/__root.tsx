@@ -61,6 +61,7 @@ export const Route = createRootRoute({
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", type: "image/png", href: "/icons/icon-32.png", sizes: "32x32" },
       { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
       // Points AI clients at the llmstxt.org summary (served from /llms.txt).
       { rel: "alternate", type: "text/plain", href: "/llms.txt", title: "llms.txt" },
     ],

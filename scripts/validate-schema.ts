@@ -164,8 +164,8 @@ for (const page of pages) {
       if (!defined.has(r)) errors.push(`unresolved @id reference: ${r}`);
     }
 
-    // Site-wide nodes present
-    for (const id of [`${site.url}/#organization`, `${site.url}/#website`, `${site.url}/#founder`]) {
+    // Site-wide nodes present (founder Person @id lives on the founder's own site)
+    for (const id of [`${site.url}/#organization`, `${site.url}/#website`, `${site.founder.url}/#person`]) {
       if (!defined.has(id)) errors.push(`missing site-wide node ${id}`);
     }
 

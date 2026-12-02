@@ -156,6 +156,9 @@ export function Landing() {
               }}
             >
               Idea to launched<span className="text-vermilion">.</span>
+              {/* Visually hidden continuation so the home H1 names the brand and
+                  core service for crawlers/AEO, with zero change to the design. */}
+              <span className="sr-only"> Aditeraction — a design and engineering studio for founders.</span>
             </h1>
 
             <div className="stages-row mt-6 flex items-center gap-6 font-mono text-[15px] uppercase tracking-[0.08em] text-paper">

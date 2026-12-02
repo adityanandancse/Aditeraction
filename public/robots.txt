@@ -4,6 +4,15 @@
 
 User-agent: *
 Allow: /
+# Private path: POST-only server functions (contact form). Not content.
+Disallow: /_serverFn/
+
+# --- Major search crawlers (explicit, though the wildcard above already allows) ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
 
 # --- AI search / assistant crawlers (allow: critical for GEO) ---
 User-agent: GPTBot

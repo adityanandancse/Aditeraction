@@ -9,7 +9,9 @@ export interface Faq {
 
 // Founder profile (Phase 5a) — feeds About/Person schema in Phase 7. Facts only.
 export interface Founder {
-  name: string;
+  name: string; // display name used in visible copy (About, Footer)
+  fullName: string; // legal/full name for structured data (Person schema)
+  url: string; // founder's personal site (Person `url` + @id base)
   role: string;
   since: number;
   education: string;
@@ -91,16 +93,21 @@ export const site = {
   tagline: "Idea to launched.", // never on the same visual line as the descriptor
   descriptor: "Brand, site, app. One roof.",
   email: "info@aditeraction.com",
+  // Studio founding date (Organization.foundingDate). Month precision, ISO 8601.
+  foundingDate: "2019-09",
 
   // Founder (Phase 5a). Bio is founder-approved copy; `founder.name` replaces the
   // old `founder: "Aditya"` string (see about.tsx / Footer.tsx usages).
+  // `fullName`/`url` feed the Person schema only (not visible copy).
   founder: {
-    name: "Aditya",
+    name: "Aditya Nandan",
+    fullName: "Aditya Nandan",
+    url: "https://aditya.aditeraction.com",
     role: "Founder",
     since: 2019,
     education: "B.Tech, Computer Science and Engineering",
     location: "Noida, India",
-    bio: "Aditya is the founder of Aditeraction and has been building for the web since 2019. A B.Tech graduate in Computer Science and Engineering, he designs and builds brands, websites and apps for startups — work that has helped them grow sales and visibility. Aditeraction is based in Noida, India, and works with clients worldwide.",
+    bio: "Aditya Nandan is the founder of Aditeraction and has been building for the web since 2019. A B.Tech graduate in Computer Science and Engineering, he designs and builds brands, websites and apps for startups — work that has helped them grow sales and visibility. Aditeraction is based in Noida, India, and works with clients worldwide.",
   } satisfies Founder,
   // Core message (real copy from brand context) — used on Home.
   coreMessage:
