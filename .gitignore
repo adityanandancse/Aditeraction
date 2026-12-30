@@ -30,3 +30,9 @@ package-lock.json
 branding-pdfs/
 tools/
 .claude/settings.local.json
+
+# Internal notes
+CLAUDE.md
+AGENTS.md
+pending.md
+
